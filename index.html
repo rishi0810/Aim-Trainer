@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS Aim Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./logo.png">
+</head>
+<body>
+    <div id="app">
+        <div id="start-screen" class="screen active">
+            <h1>FPS Aim Trainer</h1>
+            <p>Test your aim and reaction time!</p>
+            <button id="start-btn" class="btn-primary">Start Game</button>
+            <div class="settings">
+                <label>
+                    <input type="range" id="difficulty" min="1" max="3" value="2">
+                    Difficulty: <span id="difficulty-label">Medium</span>
+                </label>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div id="game-ui">
+                <div class="ui-top">
+                    <div class="score-display">
+                        <span>Score: <span id="score">0</span></span>
+                        <span>Accuracy: <span id="accuracy">0%</span></span>
+                        <span>Time: <span id="timer">30</span>s</span>
+                    </div>
+                    <button id="pause-btn" class="btn-secondary">Pause</button>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="crosshair"></div>
+        </div>
+
+        <div id="game-over-screen" class="screen">
+            <h2>Game Over!</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Final Score:</span>
+                    <span id="final-score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Accuracy:</span>
+                    <span id="final-accuracy" class="stat-value">0%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Average Reaction Time:</span>
+                    <span id="avg-reaction" class="stat-value">0ms</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Targets Hit:</span>
+                    <span id="targets-hit" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="buttons">
+                <button id="play-again-btn" class="btn-primary">Play Again</button>
+                <button id="menu-btn" class="btn-secondary">Main Menu</button>
+            </div>
+        </div>
+
+        <div id="pause-screen" class="screen">
+            <h2>Paused</h2>
+            <div class="buttons">
+                <button id="resume-btn" class="btn-primary">Resume</button>
+                <button id="pause-menu-btn" class="btn-secondary">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="game.js"></script>
+</body>
+</html>
